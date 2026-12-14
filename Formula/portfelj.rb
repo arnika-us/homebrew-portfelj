@@ -2,16 +2,16 @@ class Portfelj < Formula
     desc "IB flex report explorer and XML converter for eDavki"
     license "Proprietary"
     homepage "https://github.com/arnika-us/portfelj"
-    version "0.7.0"
+    version "0.8.0"
 
     on_arm do
-        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.7.0/portfelj-cli-0.7.0-macos-arm64.tar.gz"
-        sha256 "a77e61cd04c5def00b183e6513f2e744ab96f7591ef20f239d2d611cc4355b9e"
+        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.8.0/portfelj-cli-0.8.0-macos-arm64.tar.gz"
+        sha256 "2dad3ec2f328672ef1f38e661782ac93c7eb6ca99853c966700cfaa5a0095579"
     end
 
     on_intel do
-        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.7.0/portfelj-cli-0.7.0-macos-x64.tar.gz"
-        sha256 "640ed1fd0e761a1267aabd12082cb5fb6d9d89f536d38732a257e85d85a70fda"
+        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.8.0/portfelj-cli-0.8.0-macos-x64.tar.gz"
+        sha256 "157ffaf10291a1ef7965133da12b7e331ffdc9b0d6b60ce82996eceb2c63c602"
     end
 
     def install
