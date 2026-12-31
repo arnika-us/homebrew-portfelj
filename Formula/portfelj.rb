@@ -1,21 +1,23 @@
 class Portfelj < Formula
-    desc "IB flex report explorer and XML converter for eDavki"
+    desc "Command-line tool to explore IB flex reports and convert to CSV and eDavki XML"
     license "Proprietary"
     homepage "https://github.com/arnika-us/portfelj"
-    version "0.11.0"
+    version "0.12.0"
 
     on_arm do
-        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.11.0/portfelj-cli-0.11.0-macos-arm64.tar.gz"
-        sha256 "fb6f79c48895250d3fe0f8197d3be4268c3df108510177b2989f8c5b3fbd3cf5"
+        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.12.0/portfelj-cli-0.12.0-macos-arm64.tar.gz"
+        sha256 "11a03794ad75eab10e90d8b35b39f8f3fbb05128297737ffdcd4dbb3e73eff34"
     end
 
     on_intel do
-        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.11.0/portfelj-cli-0.11.0-macos-x64.tar.gz"
-        sha256 "469744db88bcffe1837f6b03978d66eb5e8236547fba14c1edd65c5ee2a1578f"
+        url "https://github.com/arnika-us/homebrew-portfelj/releases/download/v0.12.0/portfelj-cli-0.12.0-macos-x64.tar.gz"
+        sha256 "a6fda1fe86c2391f90f8b72c47df5c618795cd4fa493b220b73ef6e521efaaf2"
     end
 
     def install
-        bin.install "portfelj"
+        # Homebrew unpacks the archive into its only directory, PortfeljCLI.app.
+        (libexec/"PortfeljCLI.app").install "Contents"
+        bin.install_symlink libexec/"PortfeljCLI.app/Contents/MacOS/portfelj"
         generate_completions_from_executable(bin/"portfelj", "completions")
     end
 end
